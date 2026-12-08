@@ -69,29 +69,26 @@ export default function DoctorsPage() {
 
   return (
     <AppShell>
-      <div className="space-y-4">
-        <div className="sticky top-14 md:top-0 z-20 bg-slate-50 pt-3 md:pt-6 pb-3 -mt-4 md:-mt-8 space-y-2.5">
+      <div className="space-y-3">
+        <div className="dt-sticky-header">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <h1 className="text-xl md:text-2xl font-bold text-slate-900">Doctors</h1>
-              <p className="text-xs md:text-sm text-slate-500">Manage doctors and view their assigned patients</p>
+              <h1>Doctors</h1>
+              <p>Manage doctors and view their assigned patients</p>
             </div>
-            <button
-              onClick={() => setShowModal(true)}
-              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white text-sm font-medium rounded-lg transition-colors"
-            >
+            <button onClick={() => setShowModal(true)} className="hidden sm:inline-flex dt-btn-primary">
               <Plus className="h-4 w-4" />
               Add Doctor
             </button>
           </div>
 
           {/* Search & Filters */}
-          <div className="bg-white rounded-xl border border-slate-200 p-2.5 md:p-4 space-y-2 md:space-y-0 md:grid md:grid-cols-3 md:gap-3 md:items-end">
+          <div className="dt-card p-2 md:p-3 space-y-2 md:space-y-0 md:grid md:grid-cols-3 md:gap-3 md:items-end">
             <div className="grid grid-cols-4 gap-2 sm:block">
               <div className="col-span-3">
-                <label className="hidden md:block text-xs font-medium text-slate-500 mb-1">Search</label>
+                <label className="hidden md:block">Search</label>
                 <div className="relative">
-                  <Search className="h-4 w-4 text-slate-400 absolute left-2.5 top-2.5" />
+                  <Search className="h-4 w-4 text-slate-400 absolute left-2.5 top-2" />
                   <input
                     type="text"
                     placeholder="Search name, specialization, hospital..."
@@ -100,14 +97,14 @@ export default function DoctorsPage() {
                       setSearch(e.target.value);
                       setPage(1);
                     }}
-                    className="w-full pl-8 pr-2.5 py-1.5 md:py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="dt-input pl-8"
                   />
                 </div>
               </div>
               <button
                 onClick={() => setShowModal(true)}
                 aria-label="Add Doctor"
-                className="sm:hidden col-span-1 flex items-center justify-center bg-teal-600 hover:bg-teal-700 text-white rounded-lg py-1.5"
+                className="sm:hidden col-span-1 dt-btn-primary"
               >
                 <Plus className="h-5 w-5" />
               </button>
@@ -115,7 +112,7 @@ export default function DoctorsPage() {
 
             <div className="grid grid-cols-2 gap-2 md:col-span-2">
               <div>
-                <label className="block text-[11px] md:text-xs font-medium text-slate-500 mb-0.5 md:mb-1">From Date</label>
+                <label>From Date</label>
                 <input
                   type="date"
                   value={from}
@@ -124,11 +121,11 @@ export default function DoctorsPage() {
                     setPage(1);
                   }}
                   aria-label="From date"
-                  className="w-full px-2 md:px-3 py-1.5 md:py-2 border border-slate-300 rounded-lg text-xs md:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  className="dt-input"
                 />
               </div>
               <div>
-                <label className="block text-[11px] md:text-xs font-medium text-slate-500 mb-0.5 md:mb-1">To Date</label>
+                <label>To Date</label>
                 <input
                   type="date"
                   value={to}
@@ -137,7 +134,7 @@ export default function DoctorsPage() {
                     setPage(1);
                   }}
                   aria-label="To date"
-                  className="w-full px-2 md:px-3 py-1.5 md:py-2 border border-slate-300 rounded-lg text-xs md:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  className="dt-input"
                 />
               </div>
             </div>
@@ -145,7 +142,7 @@ export default function DoctorsPage() {
         </div>
 
         {/* Table */}
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+        <div className="dt-card overflow-hidden">
           {isLoading ? (
             <div className="p-8 text-center text-sm text-slate-500">Loading doctors...</div>
           ) : error ? (
@@ -159,23 +156,23 @@ export default function DoctorsPage() {
               <table className="w-full text-left text-sm">
                 <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-medium">
                   <tr>
-                    <th className="px-4 py-3">Name</th>
-                    <th className="px-4 py-3">Specialization</th>
-                    <th className="px-4 py-3">Hospital</th>
-                    <th className="px-4 py-3">Phone</th>
-                    <th className="px-4 py-3">Email</th>
-                    <th className="px-4 py-3 text-right">Actions</th>
+                    <th className="dt-table-th">Name</th>
+                    <th className="dt-table-th">Specialization</th>
+                    <th className="dt-table-th">Hospital</th>
+                    <th className="dt-table-th">Phone</th>
+                    <th className="dt-table-th">Email</th>
+                    <th className="dt-table-th text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200">
                   {data.doctors.map((doc) => (
                     <tr key={doc._id} className="hover:bg-slate-50">
-                      <td className="px-4 py-3 font-medium text-slate-900">{doc.name}</td>
-                      <td className="px-4 py-3 text-slate-600">{doc.specialization}</td>
-                      <td className="px-4 py-3 text-slate-600">{doc.hospital}</td>
-                      <td className="px-4 py-3 text-slate-600">{doc.phone}</td>
-                      <td className="px-4 py-3 text-slate-600">{doc.email}</td>
-                      <td className="px-4 py-3 text-right">
+                      <td className="dt-table-td font-medium text-slate-900">{doc.name}</td>
+                      <td className="dt-table-td">{doc.specialization}</td>
+                      <td className="dt-table-td">{doc.hospital}</td>
+                      <td className="dt-table-td">{doc.phone}</td>
+                      <td className="dt-table-td">{doc.email}</td>
+                      <td className="dt-table-td text-right">
                         <Link
                           href={`/doctors/${doc._id}`}
                           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition-colors"

@@ -119,29 +119,26 @@ export default function PatientsPage() {
 
   return (
     <AppShell>
-      <div className="space-y-4">
-        <div className="sticky top-14 md:top-0 z-20 bg-slate-50 pt-3 md:pt-6 pb-3 -mt-4 md:-mt-8 space-y-2.5">
+      <div className="space-y-3">
+        <div className="dt-sticky-header">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <h1 className="text-xl md:text-2xl font-bold text-slate-900">Patients</h1>
-              <p className="text-xs md:text-sm text-slate-500">Search, filter, edit, and manage all patients</p>
+              <h1>Patients</h1>
+              <p>Search, filter, edit, and manage all patients</p>
             </div>
-            <button
-              onClick={() => setShowAddModal(true)}
-              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white text-sm font-medium rounded-lg transition-colors"
-            >
+            <button onClick={() => setShowAddModal(true)} className="hidden sm:inline-flex dt-btn-primary">
               <Plus className="h-4 w-4" />
               Add Patient
             </button>
           </div>
 
           {/* Search & Filters */}
-          <div className="bg-white rounded-xl border border-slate-200 p-2.5 md:p-4 space-y-2 md:space-y-0 md:grid md:grid-cols-3 md:gap-3 md:items-end">
+          <div className="dt-card p-2 md:p-3 space-y-2 md:space-y-0 md:grid md:grid-cols-3 md:gap-3 md:items-end">
             <div className="grid grid-cols-4 gap-2 sm:block">
               <div className="col-span-3">
-                <label className="hidden md:block text-xs font-medium text-slate-500 mb-1">Search</label>
+                <label className="hidden md:block">Search</label>
                 <div className="relative">
-                  <Search className="h-4 w-4 text-slate-400 absolute left-2.5 top-2.5" />
+                  <Search className="h-4 w-4 text-slate-400 absolute left-2.5 top-2" />
                   <input
                     type="text"
                     placeholder="Search name, phone, condition, doctor..."
@@ -150,21 +147,22 @@ export default function PatientsPage() {
                       setSearch(e.target.value);
                       setPage(1);
                     }}
-                    className="w-full pl-8 pr-2.5 py-1.5 md:py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="dt-input pl-8"
                   />
                 </div>
               </div>
               <button
                 onClick={() => setShowAddModal(true)}
                 aria-label="Add Patient"
-                className="sm:hidden col-span-1 flex items-center justify-center bg-teal-600 hover:bg-teal-700 text-white rounded-lg py-1.5"
+                className="sm:hidden col-span-1 dt-btn-primary"
               >
                 <Plus className="h-5 w-5" />
               </button>
             </div>
+
             <div className="grid grid-cols-2 gap-2 md:col-span-2">
               <div>
-                <label className="block text-[11px] md:text-xs font-medium text-slate-500 mb-0.5 md:mb-1">From Date</label>
+                <label>From Date</label>
                 <input
                   type="date"
                   value={from}
@@ -173,11 +171,11 @@ export default function PatientsPage() {
                     setPage(1);
                   }}
                   aria-label="From date"
-                  className="w-full px-2 md:px-3 py-1.5 md:py-2 border border-slate-300 rounded-lg text-xs md:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  className="dt-input"
                 />
               </div>
               <div>
-                <label className="block text-[11px] md:text-xs font-medium text-slate-500 mb-0.5 md:mb-1">To Date</label>
+                <label>To Date</label>
                 <input
                   type="date"
                   value={to}
@@ -186,7 +184,7 @@ export default function PatientsPage() {
                     setPage(1);
                   }}
                   aria-label="To date"
-                  className="w-full px-2 md:px-3 py-1.5 md:py-2 border border-slate-300 rounded-lg text-xs md:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  className="dt-input"
                 />
               </div>
             </div>
@@ -194,7 +192,7 @@ export default function PatientsPage() {
         </div>
 
         {/* Table */}
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+        <div className="dt-card overflow-hidden">
           {isLoading ? (
             <div className="p-8 text-center text-sm text-slate-500">Loading patients...</div>
           ) : error ? (
@@ -208,27 +206,27 @@ export default function PatientsPage() {
               <table className="w-full text-left text-sm">
                 <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-medium">
                   <tr>
-                    <th className="px-4 py-3">Name</th>
-                    <th className="px-4 py-3">Age</th>
-                    <th className="px-4 py-3">Phone</th>
-                    <th className="px-4 py-3">Condition</th>
-                    <th className="px-4 py-3">Doctor</th>
-                    <th className="px-4 py-3 text-right">Actions</th>
+                    <th className="dt-table-th">Name</th>
+                    <th className="dt-table-th">Age</th>
+                    <th className="dt-table-th">Phone</th>
+                    <th className="dt-table-th">Condition</th>
+                    <th className="dt-table-th">Doctor</th>
+                    <th className="dt-table-th text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200">
                   {data.patients.map((p) => (
                     <tr key={p._id} className="hover:bg-slate-50">
-                      <td className="px-4 py-3 font-medium text-slate-900">{p.name}</td>
-                      <td className="px-4 py-3 text-slate-600">{p.age}</td>
-                      <td className="px-4 py-3 text-slate-600">{p.phone}</td>
-                      <td className="px-4 py-3 text-slate-600">{p.condition}</td>
-                      <td className="px-4 py-3 text-slate-600">
+                      <td className="dt-table-td font-medium text-slate-900">{p.name}</td>
+                      <td className="dt-table-td">{p.age}</td>
+                      <td className="dt-table-td">{p.phone}</td>
+                      <td className="dt-table-td">{p.condition}</td>
+                      <td className="dt-table-td">
                         {typeof p.doctorId === "object" && p.doctorId !== null
                           ? p.doctorId.name
                           : "—"}
                       </td>
-                      <td className="px-4 py-3 text-right space-x-2">
+                      <td className="dt-table-td text-right space-x-1 md:space-x-2 whitespace-nowrap">
                         <button
                           onClick={() => openEdit(p)}
                           className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium"
