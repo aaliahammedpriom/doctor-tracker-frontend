@@ -87,56 +87,58 @@ export default function PatientsPage() {
 
   return (
     <AppShell>
-      <div className="space-y-6">
-        <div className="sticky top-14 md:top-0 z-20 bg-slate-50 pt-4 md:pt-8 pb-4 -mt-4 md:-mt-8 space-y-4">
+      <div className="space-y-4">
+        <div className="sticky top-14 md:top-0 z-20 bg-slate-50 pt-3 md:pt-6 pb-3 -mt-4 md:-mt-8 space-y-2.5">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">Patients</h1>
-            <p className="text-sm text-slate-500">Search, filter, edit, and manage all patients</p>
+            <h1 className="text-xl md:text-2xl font-bold text-slate-900">Patients</h1>
+            <p className="text-xs md:text-sm text-slate-500">Search, filter, edit, and manage all patients</p>
           </div>
 
-        {/* Search & Filters */}
-        <div className="bg-white rounded-xl border border-slate-200 p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
-          <div>
-            <label className="block text-xs font-medium text-slate-500 mb-1">Search</label>
-            <div className="relative">
-              <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
-              <input
-                type="text"
-                placeholder="Search name, phone, condition, doctor..."
-                value={search}
-                onChange={(e) => {
-                  setSearch(e.target.value);
-                  setPage(1);
-                }}
-                className="w-full pl-9 pr-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
-              />
-            </div>
-          </div>
-          <div>
-            <label className="block text-xs font-medium text-slate-500 mb-1">From Date</label>
-            <input
-              type="date"
-              value={from}
-              onChange={(e) => {
-                setFrom(e.target.value);
-                setPage(1);
-              }}
-              aria-label="From date"
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
-            />
-          </div>
+          {/* Search & Filters */}
+          <div className="bg-white rounded-xl border border-slate-200 p-2.5 md:p-4 space-y-2 md:space-y-0 md:grid md:grid-cols-3 md:gap-3 md:items-end">
             <div>
-              <label className="block text-xs font-medium text-slate-500 mb-1">To Date</label>
-              <input
-                type="date"
-                value={to}
-                onChange={(e) => {
-                  setTo(e.target.value);
-                  setPage(1);
-                }}
-                aria-label="To date"
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
-              />
+              <label className="hidden md:block text-xs font-medium text-slate-500 mb-1">Search</label>
+              <div className="relative">
+                <Search className="h-4 w-4 text-slate-400 absolute left-2.5 top-2.5" />
+                <input
+                  type="text"
+                  placeholder="Search name, phone, condition, doctor..."
+                  value={search}
+                  onChange={(e) => {
+                    setSearch(e.target.value);
+                    setPage(1);
+                  }}
+                  className="w-full pl-8 pr-2.5 py-1.5 md:py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                />
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-2 md:col-span-2">
+              <div>
+                <label className="block text-[11px] md:text-xs font-medium text-slate-500 mb-0.5 md:mb-1">From Date</label>
+                <input
+                  type="date"
+                  value={from}
+                  onChange={(e) => {
+                    setFrom(e.target.value);
+                    setPage(1);
+                  }}
+                  aria-label="From date"
+                  className="w-full px-2 md:px-3 py-1.5 md:py-2 border border-slate-300 rounded-lg text-xs md:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] md:text-xs font-medium text-slate-500 mb-0.5 md:mb-1">To Date</label>
+                <input
+                  type="date"
+                  value={to}
+                  onChange={(e) => {
+                    setTo(e.target.value);
+                    setPage(1);
+                  }}
+                  aria-label="To date"
+                  className="w-full px-2 md:px-3 py-1.5 md:py-2 border border-slate-300 rounded-lg text-xs md:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                />
+              </div>
             </div>
           </div>
         </div>
