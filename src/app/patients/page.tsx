@@ -2,10 +2,10 @@
 
 import { useState, FormEvent } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Search, ChevronLeft, ChevronRight, Pencil, Trash2, X } from "lucide-react";
+import { Search, ChevronLeft, ChevronRight, Pencil, Trash2, X, Plus } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { apiFetch } from "@/lib/api";
-import { Patient, Pagination } from "@/types";
+import { Doctor, Patient, Pagination } from "@/types";
 
 interface PatientsResponse {
   patients: Patient[];
@@ -21,6 +21,9 @@ export default function PatientsPage() {
   const [editing, setEditing] = useState<Patient | null>(null);
   const [editForm, setEditForm] = useState({ name: "", age: "", phone: "", condition: "" });
   const [editError, setEditError] = useState("");
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [addForm, setAddForm] = useState({ doctorId: "", name: "", age: "", phone: "", condition: "" });
+  const [addError, setAddError] = useState("");
 
   const queryParams = new URLSearchParams({
     page: String(page),
@@ -33,6 +36,35 @@ export default function PatientsPage() {
   const { data, isLoading, error } = useQuery({
     queryKey: ["patients", queryParams],
     queryFn: () => apiFetch<PatientsResponse>(`/api/patients?${queryParams}`),
+  });
+
+  const { data: doctorsData } = useQuery({
+    queryKey: ["doctors-all"],
+    queryFn: () => apiFetch<{ doctors: Doctor[] }>("/api/doctors?limit=50"),
+    enabled: showAddModal,
+  });
+
+  const addMutation = useMutation({
+    mutationFn: (payload: typeof addForm) =>
+      apiFetch<Patient>(`/api/doctors/${payload.doctorId}/patients`, {
+        method: "POST",
+        body: JSON.stringify({
+          name: payload.name,
+          age: Number(payload.age),
+          phone: payload.phone,
+          condition: payload.condition,
+        }),
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["patients"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
+      setShowAddModal(false);
+      setAddForm({ doctorId: "", name: "", age: "", phone: "", condition: "" });
+      setAddError("");
+    },
+    onError: (err) => {
+      setAddError(err instanceof Error ? err.message : "Failed to add patient");
+    },
   });
 
   const updateMutation = useMutation({
@@ -89,28 +121,46 @@ export default function PatientsPage() {
     <AppShell>
       <div className="space-y-4">
         <div className="sticky top-14 md:top-0 z-20 bg-slate-50 pt-3 md:pt-6 pb-3 -mt-4 md:-mt-8 space-y-2.5">
-          <div>
-            <h1 className="text-xl md:text-2xl font-bold text-slate-900">Patients</h1>
-            <p className="text-xs md:text-sm text-slate-500">Search, filter, edit, and manage all patients</p>
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <h1 className="text-xl md:text-2xl font-bold text-slate-900">Patients</h1>
+              <p className="text-xs md:text-sm text-slate-500">Search, filter, edit, and manage all patients</p>
+            </div>
+            <button
+              onClick={() => setShowAddModal(true)}
+              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white text-sm font-medium rounded-lg transition-colors"
+            >
+              <Plus className="h-4 w-4" />
+              Add Patient
+            </button>
           </div>
 
           {/* Search & Filters */}
           <div className="bg-white rounded-xl border border-slate-200 p-2.5 md:p-4 space-y-2 md:space-y-0 md:grid md:grid-cols-3 md:gap-3 md:items-end">
-            <div>
-              <label className="hidden md:block text-xs font-medium text-slate-500 mb-1">Search</label>
-              <div className="relative">
-                <Search className="h-4 w-4 text-slate-400 absolute left-2.5 top-2.5" />
-                <input
-                  type="text"
-                  placeholder="Search name, phone, condition, doctor..."
-                  value={search}
-                  onChange={(e) => {
-                    setSearch(e.target.value);
-                    setPage(1);
-                  }}
-                  className="w-full pl-8 pr-2.5 py-1.5 md:py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
-                />
+            <div className="grid grid-cols-4 gap-2 sm:block">
+              <div className="col-span-3">
+                <label className="hidden md:block text-xs font-medium text-slate-500 mb-1">Search</label>
+                <div className="relative">
+                  <Search className="h-4 w-4 text-slate-400 absolute left-2.5 top-2.5" />
+                  <input
+                    type="text"
+                    placeholder="Search name, phone, condition, doctor..."
+                    value={search}
+                    onChange={(e) => {
+                      setSearch(e.target.value);
+                      setPage(1);
+                    }}
+                    className="w-full pl-8 pr-2.5 py-1.5 md:py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  />
+                </div>
               </div>
+              <button
+                onClick={() => setShowAddModal(true)}
+                aria-label="Add Patient"
+                className="sm:hidden col-span-1 flex items-center justify-center bg-teal-600 hover:bg-teal-700 text-white rounded-lg py-1.5"
+              >
+                <Plus className="h-5 w-5" />
+              </button>
             </div>
             <div className="grid grid-cols-2 gap-2 md:col-span-2">
               <div>
@@ -227,6 +277,108 @@ export default function PatientsPage() {
           )}
         </div>
       </div>
+
+      {/* Add Patient Modal */}
+      {showAddModal && (
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-semibold text-slate-900">Add New Patient</h2>
+              <button onClick={() => setShowAddModal(false)} className="text-slate-400 hover:text-slate-600">
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            {addError && (
+              <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">
+                {addError}
+              </div>
+            )}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                setAddError("");
+                addMutation.mutate(addForm);
+              }}
+              className="space-y-3"
+            >
+              <div>
+                <label className="block text-xs font-medium text-slate-700 mb-1">Doctor</label>
+                <select
+                  required
+                  value={addForm.doctorId}
+                  onChange={(e) => setAddForm({ ...addForm, doctorId: e.target.value })}
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                >
+                  <option value="">Select a doctor</option>
+                  {doctorsData?.doctors.map((d) => (
+                    <option key={d._id} value={d._id}>
+                      {d.name} ({d.specialization})
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-slate-700 mb-1">Name</label>
+                <input
+                  type="text"
+                  required
+                  value={addForm.name}
+                  onChange={(e) => setAddForm({ ...addForm, name: e.target.value })}
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-slate-700 mb-1">Age</label>
+                <input
+                  type="number"
+                  required
+                  min={0}
+                  max={150}
+                  value={addForm.age}
+                  onChange={(e) => setAddForm({ ...addForm, age: e.target.value })}
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-slate-700 mb-1">Phone</label>
+                <input
+                  type="text"
+                  required
+                  value={addForm.phone}
+                  onChange={(e) => setAddForm({ ...addForm, phone: e.target.value })}
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-slate-700 mb-1">Condition</label>
+                <input
+                  type="text"
+                  required
+                  value={addForm.condition}
+                  onChange={(e) => setAddForm({ ...addForm, condition: e.target.value })}
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                />
+              </div>
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowAddModal(false)}
+                  className="px-4 py-2 rounded-lg border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={addMutation.isPending}
+                  className="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 disabled:opacity-60 text-white text-sm font-medium"
+                >
+                  {addMutation.isPending ? "Saving..." : "Add Patient"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       {/* Edit Patient Modal */}
       {editing && (
