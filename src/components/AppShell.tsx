@@ -87,7 +87,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Mobile Header + Drawer */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="md:hidden h-14 bg-slate-900 text-white flex items-center justify-between px-4">
+        <header className="md:hidden sticky top-0 z-30 h-14 bg-slate-900 text-white flex items-center justify-between px-4">
           <div className="flex items-center gap-2">
             <Activity className="h-5 w-5 text-teal-400" />
             <span className="font-semibold">Doctor Tracker</span>
