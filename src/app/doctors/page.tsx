@@ -70,7 +70,7 @@ export default function DoctorsPage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        <div className="sticky top-0 z-20 bg-slate-50 pt-2 pb-4 -mt-2 space-y-4">
+        <div className="sticky top-0 z-20 bg-slate-50 pt-4 md:pt-8 pb-4 -mt-4 md:-mt-8 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold text-slate-900">Doctors</h1>
