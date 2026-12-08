@@ -102,7 +102,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </header>
 
         {mobileOpen && (
-          <div className="md:hidden bg-slate-900 text-white px-3 py-3 space-y-1 border-t border-slate-800">
+          <div className="md:hidden sticky top-14 z-30 bg-slate-900 text-white px-3 py-3 space-y-1 border-t border-slate-800 shadow-lg">
             {navItems.map((item) => {
               const Icon = item.icon;
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
