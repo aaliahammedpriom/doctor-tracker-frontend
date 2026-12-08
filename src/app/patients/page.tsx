@@ -88,10 +88,11 @@ export default function PatientsPage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">Patients</h1>
-          <p className="text-sm text-slate-500">Search, filter, edit, and manage all patients</p>
-        </div>
+        <div className="sticky top-0 z-20 bg-slate-50 pt-2 pb-4 -mt-2 space-y-4">
+          <div>
+            <h1 className="text-2xl font-bold text-slate-900">Patients</h1>
+            <p className="text-sm text-slate-500">Search, filter, edit, and manage all patients</p>
+          </div>
 
         {/* Search & Filters */}
         <div className="bg-white rounded-xl border border-slate-200 p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
@@ -124,18 +125,19 @@ export default function PatientsPage() {
               className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
             />
           </div>
-          <div>
-            <label className="block text-xs font-medium text-slate-500 mb-1">To Date</label>
-            <input
-              type="date"
-              value={to}
-              onChange={(e) => {
-                setTo(e.target.value);
-                setPage(1);
-              }}
-              aria-label="To date"
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
-            />
+            <div>
+              <label className="block text-xs font-medium text-slate-500 mb-1">To Date</label>
+              <input
+                type="date"
+                value={to}
+                onChange={(e) => {
+                  setTo(e.target.value);
+                  setPage(1);
+                }}
+                aria-label="To date"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+              />
+            </div>
           </div>
         </div>
 
