@@ -88,7 +88,7 @@ export default function PatientsPage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        <div className="sticky top-0 z-20 bg-slate-50 pt-4 md:pt-8 pb-4 -mt-4 md:-mt-8 space-y-4">
+        <div className="sticky top-14 md:top-0 z-20 bg-slate-50 pt-4 md:pt-8 pb-4 -mt-4 md:-mt-8 space-y-4">
           <div>
             <h1 className="text-2xl font-bold text-slate-900">Patients</h1>
             <p className="text-sm text-slate-500">Search, filter, edit, and manage all patients</p>
