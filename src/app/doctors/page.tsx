@@ -17,7 +17,6 @@ export default function DoctorsPage() {
   const queryClient = useQueryClient();
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
-  const [specialization, setSpecialization] = useState("");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const [showModal, setShowModal] = useState(false);
@@ -35,7 +34,6 @@ export default function DoctorsPage() {
     page: String(page),
     limit: "10",
     ...(search && { search }),
-    ...(specialization && { specialization }),
     ...(from && { from }),
     ...(to && { to }),
   }).toString();
@@ -87,30 +85,23 @@ export default function DoctorsPage() {
         </div>
 
         {/* Search & Filters */}
-        <div className="bg-white rounded-xl border border-slate-200 p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="relative">
-            <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
-            <input
-              type="text"
-              placeholder="Search name, specialization, hospital..."
-              value={search}
-              onChange={(e) => {
-                setSearch(e.target.value);
-                setPage(1);
-              }}
-              className="w-full pl-9 pr-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
-            />
+        <div className="bg-white rounded-xl border border-slate-200 p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+          <div>
+            <label className="block text-xs font-medium text-slate-500 mb-1">Search</label>
+            <div className="relative">
+              <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
+              <input
+                type="text"
+                placeholder="Search name, specialization, hospital..."
+                value={search}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setPage(1);
+                }}
+                className="w-full pl-9 pr-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+              />
+            </div>
           </div>
-          <input
-            type="text"
-            placeholder="Filter by specialization..."
-            value={specialization}
-            onChange={(e) => {
-              setSpecialization(e.target.value);
-              setPage(1);
-            }}
-            className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
-          />
           <div>
             <label className="block text-xs font-medium text-slate-500 mb-1">From Date</label>
             <input
