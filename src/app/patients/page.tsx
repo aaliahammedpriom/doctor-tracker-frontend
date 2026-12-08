@@ -101,7 +101,7 @@ export default function PatientsPage() {
               <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
               <input
                 type="text"
-                placeholder="Search name, phone, condition..."
+                placeholder="Search name, phone, condition, doctor..."
                 value={search}
                 onChange={(e) => {
                   setSearch(e.target.value);
