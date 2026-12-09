@@ -55,6 +55,6 @@ Doctor Tracker is a modern, responsive administrative web application built with
 | ![Patients Desktop](./screenshots/patients-desktop.png) | ![Patients Mobile](./screenshots/patients-mobile.png) |
 
 ### Loading & Mobile Navigation
-| Heartbeat Loading | Mobile Hamburger Menu |
-| :---: | :---: |
-| ![Heartbeat Loading](./screenshots/loading.png) | ![Mobile Menu](./screenshots/mobile-menu.png) |
+| Heartbeat Loading | Mobile Hamburger Menu | Favicon |
+| :---: | :---: | :---: |
+| ![Heartbeat Loading](./screenshots/loading.png) | ![Mobile Menu](./screenshots/mobile-menu.png) | ![Doctor Tracker Favicon](./src/app/icon.svg) |
