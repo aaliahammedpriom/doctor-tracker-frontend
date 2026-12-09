@@ -50,10 +50,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen flex bg-slate-50">
       {/* Desktop Sidebar */}
       <aside className="dt-sidebar">
-        <div className="h-16 flex items-center gap-2.5 px-6 border-b border-slate-800">
+        <Link href="/dashboard" className="h-16 flex items-center gap-2.5 px-6 border-b border-slate-800 hover:bg-slate-800/50 transition-colors">
           <Activity className="h-6 w-6 text-teal-400" />
           <span className="font-semibold text-lg tracking-tight">Doctor Tracker</span>
-        </div>
+        </Link>
         <nav className="flex-1 px-3 py-4 space-y-1">
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -88,10 +88,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Mobile Header + Drawer */}
       <div className="flex-1 flex flex-col min-w-0">
         <header className="md:hidden sticky top-0 z-30 h-14 bg-slate-900 text-white flex items-center justify-between px-4">
-          <div className="flex items-center gap-2">
+          <Link href="/dashboard" className="flex items-center gap-2">
             <Activity className="h-5 w-5 text-teal-400" />
             <span className="font-semibold">Doctor Tracker</span>
-          </div>
+          </Link>
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
