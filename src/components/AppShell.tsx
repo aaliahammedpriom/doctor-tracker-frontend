@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LayoutDashboard, Stethoscope, Users, LogOut, Menu, X, Activity } from "lucide-react";
+import { LayoutDashboard, Stethoscope, Users, LogOut, Menu, X } from "lucide-react";
+import { HeartbeatLogo } from "@/components/HeartbeatLogo";
 import { apiFetch, clearToken, getToken } from "@/lib/api";
 
 const navItems = [
@@ -40,8 +41,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   if (!ready) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-teal-600" />
+      <div className="min-h-screen flex flex-col items-center justify-center gap-2 bg-slate-50">
+        <HeartbeatLogo size="lg" />
+        <p className="font-medium">Loading Doctor Tracker...</p>
       </div>
     );
   }
@@ -51,7 +53,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Desktop Sidebar */}
       <aside className="dt-sidebar">
         <Link href="/dashboard" className="h-16 flex items-center gap-2.5 px-6 border-b border-slate-800 hover:bg-slate-800/50 transition-colors">
-          <Activity className="h-6 w-6 text-teal-400 dt-ecg-line" />
+          <HeartbeatLogo size="md" />
           <span className="font-semibold text-lg tracking-tight">Doctor Tracker</span>
         </Link>
         <nav className="flex-1 px-3 py-4 space-y-1">
@@ -89,7 +91,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="flex-1 flex flex-col min-w-0">
         <header className="md:hidden sticky top-0 z-30 h-14 bg-slate-900 text-white flex items-center justify-between px-4">
           <Link href="/dashboard" className="flex items-center gap-2">
-            <Activity className="h-5 w-5 text-teal-400 dt-ecg-line" />
+            <HeartbeatLogo size="sm" />
             <span className="font-semibold">Doctor Tracker</span>
           </Link>
           <button
