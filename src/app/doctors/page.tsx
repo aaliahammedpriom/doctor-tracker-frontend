@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Plus, Search, ChevronLeft, ChevronRight, X, Eye } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
+import { HeartbeatLogo } from "@/components/HeartbeatLogo";
 import { apiFetch } from "@/lib/api";
 import { Doctor, Pagination } from "@/types";
 
@@ -50,11 +51,16 @@ export default function DoctorsPage() {
   });
 
   const createMutation = useMutation({
-    mutationFn: (payload: typeof form) =>
-      apiFetch<Doctor>("/api/doctors", {
-        method: "POST",
-        body: JSON.stringify(payload),
-      }),
+    mutationFn: async (payload: typeof form) => {
+      const [res] = await Promise.all([
+        apiFetch<Doctor>("/api/doctors", {
+          method: "POST",
+          body: JSON.stringify(payload),
+        }),
+        new Promise((resolve) => setTimeout(resolve, 1500)),
+      ]);
+      return res;
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["doctors"] });
       queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
@@ -281,9 +287,9 @@ export default function DoctorsPage() {
                 <button
                   type="submit"
                   disabled={createMutation.isPending}
-                  className="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 disabled:opacity-60 text-white text-sm font-medium"
+                  className="dt-btn-primary"
                 >
-                  {createMutation.isPending ? "Saving..." : "Create Doctor"}
+                  {createMutation.isPending ? <HeartbeatLogo size="sm" className="text-white" /> : "Create Doctor"}
                 </button>
               </div>
             </form>

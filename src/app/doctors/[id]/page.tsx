@@ -7,6 +7,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Plus, Trash2, X } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { ConfirmModal } from "@/components/ConfirmModal";
+import { HeartbeatLogo } from "@/components/HeartbeatLogo";
 import { apiFetch } from "@/lib/api";
 import { Doctor, Patient } from "@/types";
 
@@ -29,11 +30,16 @@ export default function DoctorDetailPage() {
   });
 
   const addPatientMutation = useMutation({
-    mutationFn: (payload: { name: string; age: number; phone: string; condition: string }) =>
-      apiFetch<Patient>(`/api/doctors/${id}/patients`, {
-        method: "POST",
-        body: JSON.stringify(payload),
-      }),
+    mutationFn: async (payload: { name: string; age: number; phone: string; condition: string }) => {
+      const [res] = await Promise.all([
+        apiFetch<Patient>(`/api/doctors/${id}/patients`, {
+          method: "POST",
+          body: JSON.stringify(payload),
+        }),
+        new Promise((resolve) => setTimeout(resolve, 1500)),
+      ]);
+      return res;
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["doctor-patients", id] });
       queryClient.invalidateQueries({ queryKey: ["patients"] });
@@ -249,9 +255,9 @@ export default function DoctorDetailPage() {
                 <button
                   type="submit"
                   disabled={addPatientMutation.isPending}
-                  className="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 disabled:opacity-60 text-white text-sm font-medium"
+                  className="dt-btn-primary"
                 >
-                  {addPatientMutation.isPending ? "Saving..." : "Add Patient"}
+                  {addPatientMutation.isPending ? <HeartbeatLogo size="sm" className="text-white" /> : "Add Patient"}
                 </button>
               </div>
             </form>

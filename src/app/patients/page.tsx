@@ -56,16 +56,24 @@ export default function PatientsPage() {
   });
 
   const addMutation = useMutation({
-    mutationFn: (payload: typeof addForm) =>
-      apiFetch<Patient>(`/api/doctors/${payload.doctorId}/patients`, {
-        method: "POST",
-        body: JSON.stringify({
-          name: payload.name,
-          age: Number(payload.age),
-          phone: payload.phone,
-          condition: payload.condition,
+    mutationFn: async (payload: typeof addForm) => {
+      const endpoint = payload.doctorId
+        ? `/api/doctors/${payload.doctorId}/patients`
+        : "/api/patients";
+      const [res] = await Promise.all([
+        apiFetch<Patient>(endpoint, {
+          method: "POST",
+          body: JSON.stringify({
+            name: payload.name,
+            age: Number(payload.age),
+            phone: payload.phone,
+            condition: payload.condition,
+          }),
         }),
-      }),
+        new Promise((resolve) => setTimeout(resolve, 1500)),
+      ]);
+      return res;
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["patients"] });
       queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
@@ -339,14 +347,13 @@ export default function PatientsPage() {
               className="space-y-3"
             >
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">Doctor</label>
+                <label className="block text-xs font-medium text-slate-700 mb-1">Doctor (Optional)</label>
                 <select
-                  required
                   value={addForm.doctorId}
                   onChange={(e) => setAddForm({ ...addForm, doctorId: e.target.value })}
                   className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
                 >
-                  <option value="">Select a doctor</option>
+                  <option value="">No Doctor (Unassigned)</option>
                   {doctorsData?.doctors.map((d) => (
                     <option key={d._id} value={d._id}>
                       {d.name} ({d.specialization})
@@ -407,9 +414,9 @@ export default function PatientsPage() {
                 <button
                   type="submit"
                   disabled={addMutation.isPending}
-                  className="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 disabled:opacity-60 text-white text-sm font-medium"
+                  className="dt-btn-primary"
                 >
-                  {addMutation.isPending ? "Saving..." : "Add Patient"}
+                  {addMutation.isPending ? <HeartbeatLogo size="sm" className="text-white" /> : "Add Patient"}
                 </button>
               </div>
             </form>
