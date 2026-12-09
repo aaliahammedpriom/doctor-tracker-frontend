@@ -25,7 +25,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       router.replace("/login");
       return;
     }
-    setReady(true);
+    const timer = setTimeout(() => setReady(true), 700);
+    return () => clearTimeout(timer);
   }, [router]);
 
   const handleLogout = async () => {
