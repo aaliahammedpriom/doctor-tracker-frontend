@@ -181,7 +181,16 @@ export default function DoctorsPage() {
                           {doc.phone}
                         </a>
                       </td>
-                      <td className="dt-table-td">{doc.email}</td>
+                      <td className="dt-table-td">
+                        <a
+                          href={`https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(doc.email)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-teal-700 hover:underline"
+                        >
+                          {doc.email}
+                        </a>
+                      </td>
                       <td className="dt-table-td text-right">
                         <Link
                           href={`/doctors/${doc._id}`}

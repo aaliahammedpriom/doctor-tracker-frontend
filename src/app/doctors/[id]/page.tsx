@@ -104,7 +104,15 @@ export default function DoctorDetailPage() {
                   <a href={`tel:${data.doctor.phone}`} className="text-teal-700 hover:underline">
                     {data.doctor.phone}
                   </a>{" "}
-                  • {data.doctor.email}
+                  •{" "}
+                  <a
+                    href={`https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(data.doctor.email)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-teal-700 hover:underline"
+                  >
+                    {data.doctor.email}
+                  </a>
                 </p>
               </div>
               <button
