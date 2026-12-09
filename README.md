@@ -1,5 +1,9 @@
 # Doctor Tracker — Frontend
 
+- **Live Frontend:** https://identio.me
+- **Live Backend API:** https://api.identio.me
+- **Admin Demo Credentials:** `admin@identio.me` / `Admin@123456`
+
 ## Description
 Doctor Tracker is a modern, responsive administrative web application built with Next.js (App Router + SSR), TypeScript, Tailwind CSS, TanStack Query, and Recharts. It enables authenticated admins to manage doctors, assign and edit patients, and monitor real-time healthcare analytics through interactive charts.
 
