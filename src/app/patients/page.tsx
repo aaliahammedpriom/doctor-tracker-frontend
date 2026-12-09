@@ -35,6 +35,23 @@ export default function PatientsPage() {
   const [addError, setAddError] = useState("");
   const [deletingPatient, setDeletingPatient] = useState<Patient | null>(null);
   const [editLoading, setEditLoading] = useState(false);
+  const [debouncedAddQuery, setDebouncedAddQuery] = useState("");
+  const [showAddSuggestions, setShowAddSuggestions] = useState(false);
+
+  useEffect(() => {
+    const q = addForm.name.trim() || addForm.phone.trim();
+    const timer = setTimeout(() => setDebouncedAddQuery(q), 250);
+    return () => clearTimeout(timer);
+  }, [addForm.name, addForm.phone]);
+
+  const { data: addSuggestionsData } = useQuery({
+    queryKey: ["patient-add-suggestions", debouncedAddQuery],
+    queryFn: () =>
+      apiFetch<{ patients: Patient[] }>(
+        `/api/patients?search=${encodeURIComponent(debouncedAddQuery)}&limit=5`
+      ),
+    enabled: showAddModal && debouncedAddQuery.length >= 2,
+  });
 
   const queryParams = new URLSearchParams({
     page: String(page),
@@ -361,15 +378,44 @@ export default function PatientsPage() {
                   ))}
                 </select>
               </div>
-              <div>
+              <div className="relative">
                 <label className="block text-xs font-medium text-slate-700 mb-1">Name</label>
                 <input
                   type="text"
                   required
                   value={addForm.name}
-                  onChange={(e) => setAddForm({ ...addForm, name: e.target.value })}
+                  onFocus={() => setShowAddSuggestions(true)}
+                  onChange={(e) => {
+                    setAddForm({ ...addForm, name: e.target.value });
+                    setShowAddSuggestions(true);
+                  }}
                   className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
                 />
+                {showAddSuggestions && addSuggestionsData?.patients && addSuggestionsData.patients.length > 0 && (
+                  <div className="absolute z-20 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-lg max-h-40 overflow-y-auto">
+                    {addSuggestionsData.patients.map((sp) => (
+                      <button
+                        key={sp._id}
+                        type="button"
+                        onClick={() => {
+                          setAddForm({
+                            ...addForm,
+                            name: sp.name,
+                            age: String(sp.age),
+                            phone: sp.phone,
+                          });
+                          setShowAddSuggestions(false);
+                        }}
+                        className="w-full text-left px-3 py-2 text-xs hover:bg-teal-50 flex items-center justify-between border-b border-slate-100 last:border-0"
+                      >
+                        <span className="font-medium text-slate-800">{sp.name}</span>
+                        <span className="text-slate-500">
+                          {sp.age}y • {sp.phone}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
               <div>
                 <label className="block text-xs font-medium text-slate-700 mb-1">Age</label>
