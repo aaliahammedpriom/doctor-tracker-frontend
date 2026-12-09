@@ -101,7 +101,7 @@ export default function LoginPage() {
             {loading ? (
               <>
                 <HeartbeatLogo size="sm" className="text-white" />
-                <span>Signing in...</span>
+                <span>Signing in</span>
               </>
             ) : (
               "Sign In"
