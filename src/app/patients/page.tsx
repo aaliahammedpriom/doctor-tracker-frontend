@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import Link from "next/link";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Search, ChevronLeft, ChevronRight, Pencil, Trash2, X, Plus } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
@@ -222,9 +223,16 @@ export default function PatientsPage() {
                       <td className="dt-table-td">{p.phone}</td>
                       <td className="dt-table-td">{p.condition}</td>
                       <td className="dt-table-td">
-                        {typeof p.doctorId === "object" && p.doctorId !== null
-                          ? p.doctorId.name
-                          : "—"}
+                        {typeof p.doctorId === "object" && p.doctorId !== null ? (
+                          <Link
+                            href={`/doctors/${p.doctorId._id}`}
+                            className="text-teal-700 hover:underline font-medium"
+                          >
+                            {p.doctorId.name}
+                          </Link>
+                        ) : (
+                          "—"
+                        )}
                       </td>
                       <td className="dt-table-td text-right space-x-1 md:space-x-2 whitespace-nowrap">
                         <button

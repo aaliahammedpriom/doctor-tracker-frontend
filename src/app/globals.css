@@ -88,4 +88,22 @@
   .dt-table-td {
     @apply px-2 py-1.5 sm:px-3 sm:py-2 md:px-4 md:py-3 text-xs md:text-sm text-slate-600;
   }
+
+  .dt-ecg-line {
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    animation: dt-ecg 1.8s linear infinite;
+  }
+}
+
+@keyframes dt-ecg {
+  0% {
+    stroke-dashoffset: 48;
+  }
+  70% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -48;
+  }
 }
