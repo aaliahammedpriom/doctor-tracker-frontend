@@ -173,7 +173,11 @@ export default function DoctorsPage() {
                 <tbody className="divide-y divide-slate-200">
                   {data.doctors.map((doc) => (
                     <tr key={doc._id} className="hover:bg-slate-50">
-                      <td className="dt-table-td font-medium text-slate-900">{doc.name}</td>
+                      <td className="dt-table-td font-medium text-slate-900">
+                        <Link href={`/doctors/${doc._id}`} className="text-teal-700 hover:underline">
+                          {doc.name}
+                        </Link>
+                      </td>
                       <td className="dt-table-td">{doc.specialization}</td>
                       <td className="dt-table-td">{doc.hospital}</td>
                       <td className="dt-table-td">
