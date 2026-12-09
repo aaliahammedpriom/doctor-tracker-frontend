@@ -49,17 +49,11 @@ export function ConfirmModal({
             disabled={loading}
             className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 md:px-4 md:py-2 bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white text-xs md:text-sm font-medium rounded-lg transition-colors"
           >
-            {loading ? (
-              <>
-                <HeartbeatLogo size="sm" className="text-white" />
-                <span>Processing</span>
-              </>
-            ) : (
-              confirmLabel
-            )}
+            {loading ? <HeartbeatLogo size="sm" className="text-white" /> : confirmLabel}
           </button>
         </div>
       </div>
     </div>
   );
 }
+

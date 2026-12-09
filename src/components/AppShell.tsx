@@ -35,7 +35,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const handleLogout = async () => {
     setLoggingOut(true);
     try {
-      await apiFetch("/api/auth/logout", { method: "POST" });
+      await Promise.all([
+        apiFetch("/api/auth/logout", { method: "POST" }),
+        new Promise((resolve) => setTimeout(resolve, 1500)),
+      ]);
     } catch {
       // ignore
     } finally {
