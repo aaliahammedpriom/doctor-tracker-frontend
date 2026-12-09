@@ -8,12 +8,14 @@ export function getToken(): string | null {
 export function setToken(token: string): void {
   if (typeof window !== "undefined") {
     localStorage.setItem("dt_token", token);
+    document.cookie = `dt_token=${token}; path=/; max-age=604800; SameSite=Lax`;
   }
 }
 
 export function clearToken(): void {
   if (typeof window !== "undefined") {
     localStorage.removeItem("dt_token");
+    document.cookie = "dt_token=; path=/; max-age=0; SameSite=Lax";
   }
 }
 
