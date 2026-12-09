@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Plus, Trash2, X } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
+import { ConfirmModal } from "@/components/ConfirmModal";
 import { apiFetch } from "@/lib/api";
 import { Doctor, Patient } from "@/types";
 
@@ -20,6 +21,7 @@ export default function DoctorDetailPage() {
   const [showModal, setShowModal] = useState(false);
   const [form, setForm] = useState({ name: "", age: "", phone: "", condition: "" });
   const [formError, setFormError] = useState("");
+  const [deletingPatient, setDeletingPatient] = useState<Patient | null>(null);
 
   const { data, isLoading, error } = useQuery({
     queryKey: ["doctor-patients", id],
@@ -52,6 +54,7 @@ export default function DoctorDetailPage() {
       queryClient.invalidateQueries({ queryKey: ["doctor-patients", id] });
       queryClient.invalidateQueries({ queryKey: ["patients"] });
       queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
+      setDeletingPatient(null);
     },
   });
 
@@ -134,8 +137,7 @@ export default function DoctorDetailPage() {
                           <td className="px-4 py-3 text-slate-600">{p.condition}</td>
                           <td className="px-4 py-3 text-right">
                             <button
-                              onClick={() => deletePatientMutation.mutate(p._id)}
-                              disabled={deletePatientMutation.isPending}
+                              onClick={() => setDeletingPatient(p)}
                               className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-red-600 hover:bg-red-50 text-xs font-medium"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
@@ -232,6 +234,15 @@ export default function DoctorDetailPage() {
           </div>
         </div>
       )}
+      <ConfirmModal
+        open={!!deletingPatient}
+        title="Delete Patient"
+        message={`Are you sure you want to remove "${deletingPatient?.name}" from this doctor's list?`}
+        confirmLabel="Delete"
+        loading={deletePatientMutation.isPending}
+        onConfirm={() => deletingPatient && deletePatientMutation.mutate(deletingPatient._id)}
+        onCancel={() => setDeletingPatient(null)}
+      />
     </AppShell>
   );
 }

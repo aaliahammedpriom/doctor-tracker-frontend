@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { LayoutDashboard, Stethoscope, Users, LogOut, Menu, X } from "lucide-react";
 import { HeartbeatLogo } from "@/components/HeartbeatLogo";
+import { ConfirmModal } from "@/components/ConfirmModal";
 import { apiFetch, clearToken, getToken } from "@/lib/api";
 
 const navItems = [
@@ -18,6 +19,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [ready, setReady] = useState(false);
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
 
   useEffect(() => {
     const token = getToken();
@@ -30,6 +33,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, [router]);
 
   const handleLogout = async () => {
+    setLoggingOut(true);
     try {
       await apiFetch("/api/auth/logout", { method: "POST" });
     } catch {
@@ -79,7 +83,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </nav>
         <div className="p-3 border-t border-slate-800">
           <button
-            onClick={handleLogout}
+            onClick={() => setShowLogoutConfirm(true)}
             className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"
           >
             <LogOut className="h-4 w-4" />
@@ -124,7 +128,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               );
             })}
             <button
-              onClick={handleLogout}
+              onClick={() => setShowLogoutConfirm(true)}
               className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800"
             >
               <LogOut className="h-4 w-4" />
@@ -135,6 +139,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         <main className="dt-main">{children}</main>
       </div>
+      <ConfirmModal
+        open={showLogoutConfirm}
+        title="Confirm Logout"
+        message="Are you sure you want to log out of Doctor Tracker?"
+        confirmLabel="Logout"
+        loading={loggingOut}
+        onConfirm={handleLogout}
+        onCancel={() => setShowLogoutConfirm(false)}
+      />
     </div>
   );
 }
