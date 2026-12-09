@@ -101,7 +101,10 @@ export default function DoctorDetailPage() {
                   {data.doctor.specialization} • {data.doctor.hospital}
                 </p>
                 <p className="text-xs text-slate-500 mt-1">
-                  {data.doctor.phone} • {data.doctor.email}
+                  <a href={`tel:${data.doctor.phone}`} className="text-teal-700 hover:underline">
+                    {data.doctor.phone}
+                  </a>{" "}
+                  • {data.doctor.email}
                 </p>
               </div>
               <button
@@ -142,7 +145,11 @@ export default function DoctorDetailPage() {
                             </Link>
                           </td>
                           <td className="px-4 py-3 text-slate-600">{p.age}</td>
-                          <td className="px-4 py-3 text-slate-600">{p.phone}</td>
+                          <td className="px-4 py-3 text-slate-600">
+                            <a href={`tel:${p.phone}`} className="text-teal-700 hover:underline">
+                              {p.phone}
+                            </a>
+                          </td>
                           <td className="px-4 py-3 text-slate-600">{p.condition}</td>
                           <td className="px-4 py-3 text-right">
                             <button

@@ -248,7 +248,11 @@ export default function PatientsPage() {
                         </Link>
                       </td>
                       <td className="dt-table-td">{p.age}</td>
-                      <td className="dt-table-td">{p.phone}</td>
+                      <td className="dt-table-td">
+                        <a href={`tel:${p.phone}`} className="text-teal-700 hover:underline">
+                          {p.phone}
+                        </a>
+                      </td>
                       <td className="dt-table-td">{p.condition}</td>
                       <td className="dt-table-td">
                         {typeof p.doctorId === "object" && p.doctorId !== null ? (

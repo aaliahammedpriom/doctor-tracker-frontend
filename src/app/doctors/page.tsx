@@ -176,7 +176,11 @@ export default function DoctorsPage() {
                       <td className="dt-table-td font-medium text-slate-900">{doc.name}</td>
                       <td className="dt-table-td">{doc.specialization}</td>
                       <td className="dt-table-td">{doc.hospital}</td>
-                      <td className="dt-table-td">{doc.phone}</td>
+                      <td className="dt-table-td">
+                        <a href={`tel:${doc.phone}`} className="text-teal-700 hover:underline">
+                          {doc.phone}
+                        </a>
+                      </td>
                       <td className="dt-table-td">{doc.email}</td>
                       <td className="dt-table-td text-right">
                         <Link

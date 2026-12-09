@@ -51,7 +51,11 @@ export default function PatientDetailPage() {
             <div className="dt-card dt-card-pad">
               <h1>{data.patient.name}</h1>
               <p className="mt-1">
-                Age: {data.patient.age} • Phone: {data.patient.phone} • Condition: {data.patient.condition}
+                Age: {data.patient.age} • Phone:{" "}
+                <a href={`tel:${data.patient.phone}`} className="text-teal-700 hover:underline">
+                  {data.patient.phone}
+                </a>{" "}
+                • Condition: {data.patient.condition}
               </p>
             </div>
 
@@ -99,3 +103,4 @@ export default function PatientDetailPage() {
     </AppShell>
   );
 }
+
