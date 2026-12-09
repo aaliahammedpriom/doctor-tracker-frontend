@@ -1,7 +1,7 @@
 # Doctor Tracker — Frontend
 
 ## Description
-Doctor Tracker is a modern, responsive administrative web application built with Next.js (App Router), TypeScript, Tailwind CSS, React Query, and Recharts. It enables authenticated admins to manage doctors, assign and edit patients, and monitor real-time healthcare analytics through interactive charts.
+Doctor Tracker is a modern, responsive administrative web application built with Next.js (App Router + SSR), TypeScript, Tailwind CSS, TanStack Query, and Recharts. It enables authenticated admins to manage doctors, assign and edit patients, and monitor real-time healthcare analytics through interactive charts.
 
 ## Setup Guide
 1. Clone the repository:
@@ -28,11 +28,28 @@ Doctor Tracker is a modern, responsive administrative web application built with
    ```
 
 ## System Architecture
-- **Next.js App Router**: Pages for `/login`, `/dashboard`, `/doctors`, `/doctors/[id]`, and `/patients`.
+- **Next.js App Router + SSR**: Edge `middleware.ts` protects `/dashboard`, `/doctors`, and `/patients` on the server; `/dashboard` fetches initial analytics via `serverFetch` (`cookies()`) and hydrates `DashboardClient`.
 - **Auth & API Layer**: `src/lib/api.ts` attaches `Authorization: Bearer <token>` and `credentials: "include"` to all requests, automatically redirecting to `/login` on `401`.
-- **State & Caching**: `@tanstack/react-query` manages server state, caching, and automatic invalidation across mutations.
-- **Data Visualization**: `recharts` renders responsive BarChart (Patients per Doctor) and LineChart (Last 30 Days).
+- **State, Caching & Performance**: `@tanstack/react-query` manages server state and cache invalidation; 300ms search debouncing prevents unnecessary re-renders and API calls; 5-breakpoint global CSS rules in `globals.css` ensure consistent responsive UI.
+- **Data Visualization**: `recharts` renders interactive BarChart (Patients per Doctor) and LineChart (Last 30 Days).
 
 ## Technical Decisions
-1. **React Query over Redux/Context API**: Server state (doctors, patients, dashboard stats) requires caching, background refetching, and query invalidation after mutations; React Query handles this out of the box with minimal boilerplate.
-2. **Separate Frontend & Backend Repositories**: Keeping Next.js and Express in independent repositories allows independent CI/CD pipelines, cleaner scaling, and direct deployment to `identio.me` and `api.identio.me`.
+1. **TanStack Query over Redux/Context API**: Server state (doctors, patients, dashboard stats) requires caching, background refetching, and query invalidation after mutations; TanStack Query handles this out of the box with minimal boilerplate.
+2. **Centralized 5-Breakpoint Global CSS & Search Debouncing**: Defining typography (`h1`–`h3`, `p`, `label`) and layout classes (`.dt-card`, `.dt-input`, `.dt-sidebar`) in `globals.css` across 5 responsive breakpoints eliminates inline style duplication, while 300ms debouncing prevents redundant API calls per keystroke.
+
+## Visual Evidence
+
+### Dashboard
+| Desktop | Mobile |
+| :---: | :---: |
+| ![Dashboard Desktop](./screenshots/dashboard-desktop.png) | ![Dashboard Mobile](./screenshots/dashboard-mobile.png) |
+
+### Doctors
+| Desktop | Mobile |
+| :---: | :---: |
+| ![Doctors Desktop](./screenshots/doctors-desktop.png) | ![Doctors Mobile](./screenshots/doctors-mobile.png) |
+
+### Patients
+| Desktop | Mobile |
+| :---: | :---: |
+| ![Patients Desktop](./screenshots/patients-desktop.png) | ![Patients Mobile](./screenshots/patients-mobile.png) |
