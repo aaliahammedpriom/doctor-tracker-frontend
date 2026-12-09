@@ -125,7 +125,7 @@ export default function PatientsPage() {
     });
     setEditError("");
     setEditLoading(true);
-    setTimeout(() => setEditLoading(false), 600);
+    setTimeout(() => setEditLoading(false), 1500);
   };
 
   const handleUpdate = (e: FormEvent) => {
