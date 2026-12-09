@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useState, useEffect, FormEvent } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -23,6 +23,23 @@ export default function DoctorDetailPage() {
   const [form, setForm] = useState({ name: "", age: "", phone: "", condition: "" });
   const [formError, setFormError] = useState("");
   const [deletingPatient, setDeletingPatient] = useState<Patient | null>(null);
+  const [debouncedQuery, setDebouncedQuery] = useState("");
+  const [showSuggestions, setShowSuggestions] = useState(false);
+
+  useEffect(() => {
+    const q = form.name.trim() || form.phone.trim();
+    const timer = setTimeout(() => setDebouncedQuery(q), 250);
+    return () => clearTimeout(timer);
+  }, [form.name, form.phone]);
+
+  const { data: suggestionsData } = useQuery({
+    queryKey: ["patient-suggestions", debouncedQuery],
+    queryFn: () =>
+      apiFetch<{ patients: Patient[] }>(
+        `/api/patients?search=${encodeURIComponent(debouncedQuery)}&limit=5`
+      ),
+    enabled: showModal && debouncedQuery.length >= 2,
+  });
 
   const { data, isLoading, error } = useQuery({
     queryKey: ["doctor-patients", id],
@@ -202,15 +219,44 @@ export default function DoctorDetailPage() {
             )}
 
             <form onSubmit={handleAdd} className="space-y-3">
-              <div>
+              <div className="relative">
                 <label className="block text-xs font-medium text-slate-700 mb-1">Name</label>
                 <input
                   type="text"
                   required
                   value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  onFocus={() => setShowSuggestions(true)}
+                  onChange={(e) => {
+                    setForm({ ...form, name: e.target.value });
+                    setShowSuggestions(true);
+                  }}
                   className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
                 />
+                {showSuggestions && suggestionsData?.patients && suggestionsData.patients.length > 0 && (
+                  <div className="absolute z-20 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-lg max-h-40 overflow-y-auto">
+                    {suggestionsData.patients.map((sp) => (
+                      <button
+                        key={sp._id}
+                        type="button"
+                        onClick={() => {
+                          setForm({
+                            ...form,
+                            name: sp.name,
+                            age: String(sp.age),
+                            phone: sp.phone,
+                          });
+                          setShowSuggestions(false);
+                        }}
+                        className="w-full text-left px-3 py-2 text-xs hover:bg-teal-50 flex items-center justify-between border-b border-slate-100 last:border-0"
+                      >
+                        <span className="font-medium text-slate-800">{sp.name}</span>
+                        <span className="text-slate-500">
+                          {sp.age}y • {sp.phone}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
               <div>
                 <label className="block text-xs font-medium text-slate-700 mb-1">Age</label>
