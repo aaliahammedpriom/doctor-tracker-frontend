@@ -48,8 +48,13 @@ export default function DoctorDetailPage() {
   });
 
   const deletePatientMutation = useMutation({
-    mutationFn: (patientId: string) =>
-      apiFetch(`/api/doctors/${id}/patients/${patientId}`, { method: "DELETE" }),
+    mutationFn: async (patientId: string) => {
+      const [res] = await Promise.all([
+        apiFetch(`/api/doctors/${id}/patients/${patientId}`, { method: "DELETE" }),
+        new Promise((resolve) => setTimeout(resolve, 1500)),
+      ]);
+      return res;
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["doctor-patients", id] });
       queryClient.invalidateQueries({ queryKey: ["patients"] });

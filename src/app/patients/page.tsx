@@ -6,6 +6,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Search, ChevronLeft, ChevronRight, Pencil, Trash2, X, Plus } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { ConfirmModal } from "@/components/ConfirmModal";
+import { HeartbeatLogo } from "@/components/HeartbeatLogo";
 import { apiFetch } from "@/lib/api";
 import { Doctor, Patient, Pagination } from "@/types";
 
@@ -33,6 +34,7 @@ export default function PatientsPage() {
   const [addForm, setAddForm] = useState({ doctorId: "", name: "", age: "", phone: "", condition: "" });
   const [addError, setAddError] = useState("");
   const [deletingPatient, setDeletingPatient] = useState<Patient | null>(null);
+  const [editLoading, setEditLoading] = useState(false);
 
   const queryParams = new URLSearchParams({
     page: String(page),
@@ -77,11 +79,16 @@ export default function PatientsPage() {
   });
 
   const updateMutation = useMutation({
-    mutationFn: ({ id, payload }: { id: string; payload: Record<string, unknown> }) =>
-      apiFetch<Patient>(`/api/patients/${id}`, {
-        method: "PATCH",
-        body: JSON.stringify(payload),
-      }),
+    mutationFn: async ({ id, payload }: { id: string; payload: Record<string, unknown> }) => {
+      const [res] = await Promise.all([
+        apiFetch<Patient>(`/api/patients/${id}`, {
+          method: "PATCH",
+          body: JSON.stringify(payload),
+        }),
+        new Promise((resolve) => setTimeout(resolve, 1500)),
+      ]);
+      return res;
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["patients"] });
       queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
@@ -94,7 +101,13 @@ export default function PatientsPage() {
   });
 
   const deleteMutation = useMutation({
-    mutationFn: (id: string) => apiFetch(`/api/patients/${id}`, { method: "DELETE" }),
+    mutationFn: async (id: string) => {
+      const [res] = await Promise.all([
+        apiFetch(`/api/patients/${id}`, { method: "DELETE" }),
+        new Promise((resolve) => setTimeout(resolve, 1500)),
+      ]);
+      return res;
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["patients"] });
       queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
@@ -111,6 +124,8 @@ export default function PatientsPage() {
       condition: p.condition,
     });
     setEditError("");
+    setEditLoading(true);
+    setTimeout(() => setEditLoading(false), 600);
   };
 
   const handleUpdate = (e: FormEvent) => {
@@ -411,6 +426,12 @@ export default function PatientsPage() {
               </div>
             )}
 
+            {editLoading ? (
+              <div className="py-10 flex flex-col items-center justify-center gap-2">
+                <HeartbeatLogo size="md" />
+                <p>Loading patient details...</p>
+              </div>
+            ) : (
             <form onSubmit={handleUpdate} className="space-y-3">
               <div>
                 <label className="block text-xs font-medium text-slate-700 mb-1">Name</label>
@@ -465,12 +486,20 @@ export default function PatientsPage() {
                 <button
                   type="submit"
                   disabled={updateMutation.isPending}
-                  className="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 disabled:opacity-60 text-white text-sm font-medium"
+                  className="dt-btn-primary"
                 >
-                  {updateMutation.isPending ? "Saving..." : "Save Changes"}
+                  {updateMutation.isPending ? (
+                    <>
+                      <HeartbeatLogo size="sm" className="text-white" />
+                      <span>Saving</span>
+                    </>
+                  ) : (
+                    "Save Changes"
+                  )}
                 </button>
               </div>
             </form>
+            )}
           </div>
         </div>
       )}
