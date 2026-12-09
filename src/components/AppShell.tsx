@@ -49,7 +49,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex bg-slate-50">
       {/* Desktop Sidebar */}
-      <aside className="hidden md:flex md:w-64 md:flex-col md:h-screen md:sticky md:top-0 bg-slate-900 text-white shrink-0">
+      <aside className="dt-sidebar">
         <div className="h-16 flex items-center gap-2.5 px-6 border-b border-slate-800">
           <Activity className="h-6 w-6 text-teal-400" />
           <span className="font-semibold text-lg tracking-tight">Doctor Tracker</span>

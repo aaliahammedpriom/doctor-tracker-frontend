@@ -29,6 +29,10 @@
 }
 
 @layer components {
+  .dt-sidebar {
+    @apply hidden md:flex md:w-52 lg:w-56 xl:w-64 2xl:w-72 md:flex-col md:h-screen md:sticky md:top-0 bg-slate-900 text-white shrink-0;
+  }
+
   .dt-main {
     @apply flex-1 p-1.5 sm:p-3 md:p-4 lg:p-6 xl:p-8 max-w-7xl w-full mx-auto;
   }
