@@ -8,45 +8,69 @@
   }
 
   h1 {
-    @apply text-lg md:text-2xl font-bold text-slate-900 tracking-tight;
+    @apply text-base sm:text-lg md:text-xl lg:text-2xl xl:text-2xl font-bold text-slate-900 tracking-tight;
   }
 
   h2 {
-    @apply text-base md:text-lg font-semibold text-slate-900;
+    @apply text-sm sm:text-base md:text-base lg:text-lg xl:text-lg font-semibold text-slate-900;
   }
 
   h3 {
-    @apply text-sm md:text-base font-semibold text-slate-800;
+    @apply text-xs sm:text-sm md:text-sm lg:text-base xl:text-base font-semibold text-slate-800;
   }
 
   p {
-    @apply text-xs md:text-sm text-slate-500;
+    @apply text-[11px] sm:text-xs md:text-sm lg:text-sm xl:text-sm text-slate-500;
   }
 
   label {
-    @apply block text-[11px] md:text-xs font-medium text-slate-600 mb-0.5 md:mb-1;
+    @apply block text-[11px] sm:text-xs md:text-xs lg:text-xs xl:text-sm font-medium text-slate-600 mb-0.5 sm:mb-1;
   }
 }
 
 @layer components {
   .dt-main {
-    @apply flex-1 p-2 sm:p-4 md:p-6 max-w-7xl w-full mx-auto;
+    @apply flex-1 p-1.5 sm:p-3 md:p-4 lg:p-6 xl:p-8 max-w-7xl w-full mx-auto;
+  }
+
+  .dt-stack {
+    @apply space-y-2 sm:space-y-3 md:space-y-4 lg:space-y-5 xl:space-y-6;
   }
 
   .dt-sticky-header {
-    @apply sticky top-14 md:top-0 z-20 bg-slate-50 pt-2 md:pt-4 pb-2 -mt-2 md:-mt-4 space-y-2;
+    @apply sticky top-14 md:top-0 z-20 bg-slate-50 pt-1.5 sm:pt-3 md:pt-4 lg:pt-6 xl:pt-8 pb-2 -mt-1.5 sm:-mt-3 md:-mt-4 lg:-mt-6 xl:-mt-8 space-y-2;
   }
 
   .dt-card {
     @apply bg-white rounded-xl border border-slate-200 shadow-sm;
   }
 
+  .dt-card-pad {
+    @apply p-2.5 sm:p-3.5 md:p-4 lg:p-5 xl:p-6;
+  }
+
+  .dt-grid-stats {
+    @apply grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 md:gap-4 lg:gap-5 xl:gap-6;
+  }
+
+  .dt-grid-charts {
+    @apply grid grid-cols-1 lg:grid-cols-2 gap-2.5 sm:gap-3.5 md:gap-4 lg:gap-5 xl:gap-6;
+  }
+
+  .dt-stat-value {
+    @apply text-xl sm:text-2xl md:text-2xl lg:text-3xl xl:text-3xl font-bold text-slate-900 mt-0.5 sm:mt-1;
+  }
+
+  .dt-chart-box {
+    @apply h-52 sm:h-60 md:h-64 lg:h-72 xl:h-80;
+  }
+
   .dt-input {
-    @apply w-full px-2.5 py-1.5 md:py-2 border border-slate-300 rounded-lg text-xs md:text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500;
+    @apply w-full px-2 sm:px-2.5 md:px-3 py-1.5 sm:py-1.5 md:py-2 border border-slate-300 rounded-lg text-xs sm:text-xs md:text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500;
   }
 
   .dt-btn-primary {
-    @apply inline-flex items-center justify-center gap-1.5 px-3 py-1.5 md:px-4 md:py-2 bg-teal-600 hover:bg-teal-700 disabled:opacity-60 text-white text-xs md:text-sm font-medium rounded-lg transition-colors;
+    @apply inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-1.5 md:px-4 md:py-2 bg-teal-600 hover:bg-teal-700 disabled:opacity-60 text-white text-xs sm:text-xs md:text-sm font-medium rounded-lg transition-colors;
   }
 
   .dt-btn-secondary {
@@ -54,10 +78,10 @@
   }
 
   .dt-table-th {
-    @apply px-2.5 py-2 md:px-4 md:py-3 text-xs font-medium text-slate-600 whitespace-nowrap;
+    @apply px-2 py-1.5 sm:px-3 sm:py-2 md:px-4 md:py-3 text-[11px] sm:text-xs font-medium text-slate-600 whitespace-nowrap;
   }
 
   .dt-table-td {
-    @apply px-2.5 py-2 md:px-4 md:py-3 text-xs md:text-sm text-slate-600;
+    @apply px-2 py-1.5 sm:px-3 sm:py-2 md:px-4 md:py-3 text-xs md:text-sm text-slate-600;
   }
 }
