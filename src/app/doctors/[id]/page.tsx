@@ -136,7 +136,11 @@ export default function DoctorDetailPage() {
                     <tbody className="divide-y divide-slate-200">
                       {data.patients.map((p) => (
                         <tr key={p._id} className="hover:bg-slate-50">
-                          <td className="px-4 py-3 font-medium text-slate-900">{p.name}</td>
+                          <td className="px-4 py-3 font-medium text-slate-900">
+                            <Link href={`/patients/${p._id}`} className="text-teal-700 hover:underline">
+                              {p.name}
+                            </Link>
+                          </td>
                           <td className="px-4 py-3 text-slate-600">{p.age}</td>
                           <td className="px-4 py-3 text-slate-600">{p.phone}</td>
                           <td className="px-4 py-3 text-slate-600">{p.condition}</td>
