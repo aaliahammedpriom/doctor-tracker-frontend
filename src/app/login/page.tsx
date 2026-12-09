@@ -19,10 +19,13 @@ export default function LoginPage() {
     setError("");
     setLoading(true);
     try {
-      const data = await apiFetch<{ token: string }>("/api/auth/login", {
-        method: "POST",
-        body: JSON.stringify({ email, password }),
-      });
+      const [data] = await Promise.all([
+        apiFetch<{ token: string }>("/api/auth/login", {
+          method: "POST",
+          body: JSON.stringify({ email, password }),
+        }),
+        new Promise((resolve) => setTimeout(resolve, 1500)),
+      ]);
       setToken(data.token);
       router.replace("/dashboard");
     } catch (err) {
