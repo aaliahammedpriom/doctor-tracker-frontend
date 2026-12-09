@@ -76,10 +76,10 @@ export default function DashboardPage() {
                 ) : (
                   <div className="dt-chart-box">
                     <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={data.patientsPerDoctor}>
+                      <BarChart data={data.patientsPerDoctor} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                         <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                         <XAxis dataKey="doctorName" tick={{ fontSize: 11 }} />
-                        <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
+                        <YAxis width={28} allowDecimals={false} tick={{ fontSize: 11 }} />
                         <Tooltip />
                         <Bar dataKey="count" fill="#0d9488" radius={[6, 6, 0, 0]} />
                       </BarChart>
@@ -95,10 +95,10 @@ export default function DashboardPage() {
                 ) : (
                   <div className="dt-chart-box">
                     <ResponsiveContainer width="100%" height="100%">
-                      <LineChart data={data.dailyPatients}>
+                      <LineChart data={data.dailyPatients} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                         <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                         <XAxis dataKey="date" tick={{ fontSize: 11 }} />
-                        <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
+                        <YAxis width={28} allowDecimals={false} tick={{ fontSize: 11 }} />
                         <Tooltip />
                         <Line
                           type="monotone"
