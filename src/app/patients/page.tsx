@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useState, useEffect, FormEvent } from "react";
 import Link from "next/link";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Search, ChevronLeft, ChevronRight, Pencil, Trash2, X, Plus } from "lucide-react";
@@ -17,8 +17,14 @@ export default function PatientsPage() {
   const queryClient = useQueryClient();
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
+
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedSearch(search), 300);
+    return () => clearTimeout(timer);
+  }, [search]);
   const [editing, setEditing] = useState<Patient | null>(null);
   const [editForm, setEditForm] = useState({ name: "", age: "", phone: "", condition: "" });
   const [editError, setEditError] = useState("");
@@ -29,7 +35,7 @@ export default function PatientsPage() {
   const queryParams = new URLSearchParams({
     page: String(page),
     limit: "10",
-    ...(search && { search }),
+    ...(debouncedSearch && { search: debouncedSearch }),
     ...(from && { from }),
     ...(to && { to }),
   }).toString();
