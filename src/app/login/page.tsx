@@ -2,7 +2,8 @@
 
 import { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Activity, Lock, Mail, Eye, EyeOff } from "lucide-react";
+import { Lock, Mail, Eye, EyeOff } from "lucide-react";
+import { HeartbeatLogo } from "@/components/HeartbeatLogo";
 import { apiFetch, setToken } from "@/lib/api";
 
 export default function LoginPage() {
@@ -36,7 +37,7 @@ export default function LoginPage() {
       <div className="w-full max-w-md bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
         <div className="flex items-center justify-center gap-2.5 mb-6">
           <div className="h-10 w-10 rounded-xl bg-teal-600 flex items-center justify-center text-white">
-            <Activity className="h-6 w-6" />
+            <HeartbeatLogo size="md" className="text-white" />
           </div>
           <div>
             <h1 className="text-xl font-bold text-slate-900">Doctor Tracker</h1>
@@ -92,9 +93,16 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 bg-teal-600 hover:bg-teal-700 disabled:opacity-60 text-white font-medium rounded-lg text-sm transition-colors"
+            className="w-full py-2.5 bg-teal-600 hover:bg-teal-700 disabled:opacity-60 text-white font-medium rounded-lg text-sm transition-colors flex items-center justify-center gap-2"
           >
-            {loading ? "Signing in..." : "Sign In"}
+            {loading ? (
+              <>
+                <HeartbeatLogo size="sm" className="text-white" />
+                <span>Signing in...</span>
+              </>
+            ) : (
+              "Sign In"
+            )}
           </button>
         </form>
       </div>
